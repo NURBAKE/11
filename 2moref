@@ -1,0 +1,54 @@
+# Function that computes the out the door price
+def compute_otd_price(msrp, make, model, ev_code):
+    make = make.strip().title()
+    model = model.strip().title()
+    ev_code = ev_code.strip().upper()
+    
+    # Determine percent off MSRP matrix
+    if ev_code == 'Y':
+        percent_off = 0.30
+    elif make == "Honda" and model == "Accord":
+        percent_off = 0.10
+    elif make == "Toyota" and model == "Rav4":
+        percent_off = 0.15
+    else:
+        percent_off = 0.05
+        
+    discounted_msrp = msrp * (1 - percent_off)
+    return discounted_msrp * 1.07  # Add 7% sales tax to the total
+
+# Main program
+def main():
+    total_msrp = 0.0  # Accumulator for all MSRPs
+    total_sales_price = 0.0  # Accumulator for all final sales prices
+    print("--- Automobile Price Calculator ---")
+    
+    # The loop with a signal
+    while True:
+        run_program = input("\nDo you want to enter a vehicle? (Yes/No): ").strip().lower()
+        if run_program != 'yes':  # Signal to exit loop
+            break
+            
+        make = input("Enter Make: ")
+        model = input("Enter Model: ")
+        ev_code = input("Is it an Electric Vehicle? (Y/N): ")
+        msrp = float(input("Enter MSRP: $"))
+        
+        # Call function to get OTD price
+        otd_price = compute_otd_price(msrp, make, model, ev_code)
+        
+        # Update running totals
+        total_msrp += msrp
+        total_sales_price += otd_price
+        
+        print(f"\nVehicle: {make} {model}")
+        print(f"Out-the-Door Price: ${otd_price:,.2f}")
+        
+    # Final Output
+    print("\n=============================================")
+    print(f"Sum of all MSRPs:             ${total_msrp:,.2f}")
+    print(f"Sum of all Final Sales Prices: ${total_sales_price:,.2f}")
+
+# Program execution
+if __name__ == "__main__":
+    main()

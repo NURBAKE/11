@@ -1,0 +1,31 @@
+# Function that computes the average and total points
+def compute_exam_stats(score1, score2, score3):
+    total = score1 + score2 + score3
+    average = total / 3
+    return total, average  # Return both total and average
+
+# Main program
+def main():
+    print("--- Student Exam Analytics (Enter 'stop' as last name to exit) ---")
+    
+    # The loop with a signal
+    while True:
+        last_name = input("\nEnter student's last name: ")
+        if last_name.lower() == 'stop':  # Signal to exit loop
+            break
+            
+        s1 = float(input("Enter Score for Exam 1: "))
+        s2 = float(input("Enter Score for Exam 2: "))
+        s3 = float(input("Enter Score for Exam 3: "))
+        
+        # Unpack both returned stats variables
+        total_points, avg_score = compute_exam_stats(s1, s2, s3)
+        
+        # Final Output
+        print(f"\nStudent: {last_name}")
+        print(f"Total Points: {total_points:.1f} / 300.0")
+        print(f"Average Score: {avg_score:.2f}%")
+
+# Program execution
+if __name__ == "__main__":
+    main()

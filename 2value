@@ -1,0 +1,33 @@
+# Function that computes the batting average
+def calculate_batting_average(hits, at_bats):
+    if at_bats == 0:  # Prevent division by zero crash
+        return 0.000
+    return hits / at_bats
+
+# Main program
+def main():
+    player_count = 0  # Counter for total players
+    print("--- Batting Average Calculator (Enter 'exit' as last name to stop) ---")
+    
+    # The loop with a signal
+    while True:
+        last_name = input("\nEnter player's last name: ")
+        if last_name.lower() == 'exit':  # Signal to exit loop
+            break
+            
+        hits = int(input("Enter number of hits: "))
+        at_bats = int(input("Enter number of at bats: "))
+        
+        # Pass by value behavior
+        avg = calculate_batting_average(hits, at_bats)
+        player_count += 1  
+        
+        print(f"Player: {last_name} | Batting Average: {avg:.3f}")
+        
+    # Final Output
+    print("\n---------------------------------------------")
+    print(f"Total number of players entered: {player_count}")
+
+# Program execution
+if __name__ == "__main__":
+    main()

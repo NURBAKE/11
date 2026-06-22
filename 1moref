@@ -1,0 +1,44 @@
+# Function that computes next month's forecast
+def compute_forecast(month, sales):
+    # Standardize input to the first 3 letters capitalized
+    month = month.strip().title()[:3] 
+    
+    # Determine forecast percent based on month
+    if month in ["Jan", "Feb", "Mar"]:
+        percent = 0.10
+    elif month in ["Apr", "May", "Jun"]:
+        percent = 0.15
+    elif month in ["Jul", "Aug", "Sep"]:
+        percent = 0.20
+    elif month in ["Oct", "Nov", "Dec"]:
+        percent = 0.25
+    else:
+        percent = 0.00  # Default fallback for typos
+        print("Invalid month. 0% forecast applied.")
+        
+    return sales * (1 + percent)  # Compute next month's sales
+
+# Main program
+def main():
+    print("--- Sales Forecast Program ---")
+    
+    # The loop with a signal
+    while True:
+        run_program = input("\nDo you want to run the program? (Yes/No): ").strip().lower()
+        if run_program != 'yes':  # Signal to exit loop
+            break
+            
+        last_name = input("Enter last name: ")
+        month = input("Enter month: ")
+        sales = float(input("Enter current sales: $"))
+        
+        # Call function to get forecast
+        forecasted_sales = compute_forecast(month, sales)
+        
+        # Final Output
+        print(f"\nSales Rep: {last_name}")
+        print(f"Next Month's Forecasted Sales: ${forecasted_sales:,.2f}")
+
+# Program execution
+if __name__ == "__main__":
+    main()

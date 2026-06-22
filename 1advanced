@@ -1,0 +1,32 @@
+# Function that computes the discount amount and discounted price
+def compute_discount_details(quantity, price, discount_rate):
+    total_raw_price = quantity * price
+    discount_amount = total_raw_price * discount_rate
+    discounted_price = total_raw_price - discount_amount
+    return discount_amount, discounted_price  # Return both values as a tuple
+
+# Main program
+def main():
+    print("--- Advanced Discount Calculator (Enter 0 quantity to stop) ---")
+    
+    # The loop with a signal
+    while True:
+        qty = int(input("\nEnter quantity: "))
+        if qty == 0:  # Signal to exit loop
+            break
+            
+        price = float(input("Enter price per unit: $"))
+        rate = float(input("Enter discount rate (e.g., 0.15 for 15%): "))
+        
+        # Unpack both returned values directly into separate variables
+        disc_amount, final_price = compute_discount_details(qty, price, rate)
+        
+        # Final Output
+        print(f"\n--- Receipt Details ---")
+        print(f"Quantity: {qty} | Unit Price: ${price:,.2f}")
+        print(f"Discount Amount: ${disc_amount:,.2f}")
+        print(f"Final Discounted Price: ${final_price:,.2f}")
+
+# Program execution
+if __name__ == "__main__":
+    main()
